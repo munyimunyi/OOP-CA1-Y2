@@ -18,4 +18,14 @@ public class Award {
         this.awardName = awardName;
         this.requiredDeliveries = requiredDeliveries;
     }
+
+    public String getAwardName() {
+        return awardName;
+    }
+
+    public int getRequiredDeliveries() {
+        return requiredDeliveries;
+    }
+    
+    
 }

@@ -16,42 +16,47 @@ import javax.swing.JOptionPane;
 public class DeliveryDetails extends javax.swing.JFrame {
 
 	private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DeliveryDetails.class.getName());
-
+        
+        private Volunteer currentVolunteer;
 	/**
 	 * Creates new form HomeGUI
 	 */
-	public DeliveryDetails() {
+        public DeliveryDetails() {
+            initComponents();
+        }
+        
+	public DeliveryDetails(Volunteer currentVolunteer) {
 
-    initComponents();
+            initComponents();
+            this.currentVolunteer = currentVolunteer;
+            
+            String[] pickupLocations = {
+                "Tesco Tallaght, Belgard Road, Tallaght, Dublin 24",
+                "SuperValu Clondalkin, Ninth Lock Road, Clondalkin, Dublin 22",
+                "Lidl Blanchardstown, Main Street, Blanchardstown, Dublin 15",
+                "Dunnes Stores Rathmines, Swan Centre, Rathmines, Dublin 6",
+                "Tesco Dundrum, Dundrum Town Centre, Dundrum, Dublin 16"
+            };
 
-    String[] pickupLocations = {
-        "Tesco Tallaght, Belgard Road, Tallaght, Dublin 24",
-        "SuperValu Clondalkin, Ninth Lock Road, Clondalkin, Dublin 22",
-        "Lidl Blanchardstown, Main Street, Blanchardstown, Dublin 15",
-        "Dunnes Stores Rathmines, Swan Centre, Rathmines, Dublin 6",
-        "Tesco Dundrum, Dundrum Town Centre, Dundrum, Dublin 16"
-    };
+            String[] deliveryLocations = {
+                "St Vincent de Paul, 91-92 Sean McDermott Street, Dublin 1",
+                "Focus Ireland, 9-12 High Street, Christchurch, Dublin 8",
+                "Dublin Simon Community, 87-91 Harcourt Street, Dublin 2",
+                "Crosscare Family Hub, Clonliffe Road, Dublin 3",
+                "Barnardos, Christchurch Square, Dublin 8"
+            };
 
-    String[] deliveryLocations = {
-        "St Vincent de Paul, 91-92 Sean McDermott Street, Dublin 1",
-        "Focus Ireland, 9-12 High Street, Christchurch, Dublin 8",
-        "Dublin Simon Community, 87-91 Harcourt Street, Dublin 2",
-        "Crosscare Family Hub, Clonliffe Road, Dublin 3",
-        "Barnardos, Christchurch Square, Dublin 8"
-    };
+            Random rand = new Random();
 
-    Random rand = new Random();
+                Delivery delivery1 = new Delivery(
+                pickupLocations[rand.nextInt(pickupLocations.length)],
+                deliveryLocations[rand.nextInt(deliveryLocations.length)]
+            );
 
-    String pickup =
-        pickupLocations[rand.nextInt(pickupLocations.length)];
+            jTextArea2.setText(delivery1.getPickupLocation());
+            jTextArea3.setText(delivery1.getDeliveryLocation());
 
-    String delivery =
-        deliveryLocations[rand.nextInt(deliveryLocations.length)];
-
-    jTextArea2.setText(pickup);
-    jTextArea3.setText(delivery);
-
-}
+        }
             
 	/**
 	 * This method is called from within the constructor to initialize the form.
@@ -69,6 +74,8 @@ public class DeliveryDetails extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         MainM = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
         InfoPNL = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -105,7 +112,7 @@ public class DeliveryDetails extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel1.setText("Delivery Count");
-        Delivery.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 40, -1, -1));
+        Delivery.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 40, 190, -1));
 
         MenuPNL.add(Delivery, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
@@ -124,6 +131,21 @@ public class DeliveryDetails extends javax.swing.JFrame {
 
         MenuPNL.add(MainM, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 350, -1, -1));
 
+        jPanel1.setBackground(new java.awt.Color(238, 210, 156));
+        jPanel1.setPreferredSize(new java.awt.Dimension(159, 32));
+        jPanel1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jPanel1MouseClicked(evt);
+            }
+        });
+        jPanel1.setLayout(new java.awt.GridBagLayout());
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 22)); // NOI18N
+        jLabel5.setText("Location Search");
+        jPanel1.add(jLabel5, new java.awt.GridBagConstraints());
+
+        MenuPNL.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, 250, 103));
+
         getContentPane().add(MenuPNL, java.awt.BorderLayout.LINE_START);
 
         InfoPNL.setBackground(new java.awt.Color(255, 252, 216));
@@ -133,7 +155,9 @@ public class DeliveryDetails extends javax.swing.JFrame {
         jLabel3.setText("Collection Point");
         InfoPNL.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, -1, -1));
 
+        jTextArea2.setEditable(false);
         jTextArea2.setColumns(20);
+        jTextArea2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextArea2.setRows(5);
         jScrollPane1.setViewportView(jTextArea2);
 
@@ -143,7 +167,9 @@ public class DeliveryDetails extends javax.swing.JFrame {
         jLabel4.setText("Delivery Location");
         InfoPNL.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 230, -1, -1));
 
+        jTextArea3.setEditable(false);
         jTextArea3.setColumns(20);
+        jTextArea3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTextArea3.setRows(5);
         jScrollPane2.setViewportView(jTextArea3);
 
@@ -155,7 +181,7 @@ public class DeliveryDetails extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void DeliveryMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DeliveryMouseClicked
-        DeliveryCount dc = new DeliveryCount();
+        DeliveryCount dc = new DeliveryCount(currentVolunteer);
                 dc.setLocation(this.getLocation());
                 dc.setVisible(true);
                 this.dispose();
@@ -167,6 +193,13 @@ public class DeliveryDetails extends javax.swing.JFrame {
                 mm.setVisible(true);
                 this.dispose();
     }//GEN-LAST:event_jLabel2MouseClicked
+
+    private void jPanel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel1MouseClicked
+        LocationSearch ls = new LocationSearch();
+                ls.setLocation(this.getLocation());
+                ls.setVisible(true);
+                this.dispose();
+    }//GEN-LAST:event_jPanel1MouseClicked
 
 	/**
 	 * @param args the command line arguments
@@ -190,7 +223,7 @@ public class DeliveryDetails extends javax.swing.JFrame {
 		//</editor-fold>
 
 		/* Create and display the form */
-		java.awt.EventQueue.invokeLater(() -> new DeliveryDetails().setVisible(true));
+		//java.awt.EventQueue.invokeLater(() -> new DeliveryDetails().setVisible(true));
 	}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -204,6 +237,8 @@ public class DeliveryDetails extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTextArea jTextArea2;

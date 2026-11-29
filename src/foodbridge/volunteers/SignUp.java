@@ -5,10 +5,12 @@
 package foodbridge.volunteers;
 
 import foodbridge.MainMenuGUI;
-import java.util.Random;
 import java.util.ArrayList;
-
 import javax.swing.JOptionPane;
+import java.io.File;
+import java.io.IOException;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
 
 /**
  *
@@ -18,7 +20,10 @@ public class SignUp extends javax.swing.JFrame {
     
 	private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SignUp.class.getName());
         
-        ArrayList<Volunteer> volunteers = new ArrayList<>();
+        public static ArrayList<Volunteer> volunteers = new ArrayList<>();
+        
+        
+        private Volunteer currentVolunteer;
 	/**
 	 * Creates new form HomeGUI
 	 */
@@ -38,10 +43,9 @@ public class SignUp extends javax.swing.JFrame {
         HeaderPNL = new javax.swing.JPanel();
         HeaderTXT = new javax.swing.JLabel();
         MenuPNL = new javax.swing.JPanel();
-        SignUp = new javax.swing.JPanel();
-        DeliveryDLbl = new javax.swing.JLabel();
         MainM = new javax.swing.JPanel();
         MainMLbl = new javax.swing.JLabel();
+        SignUPBtn = new javax.swing.JButton();
         InfoPNL = new javax.swing.JPanel();
         nameLbl = new javax.swing.JLabel();
         dobLbl = new javax.swing.JLabel();
@@ -49,7 +53,6 @@ public class SignUp extends javax.swing.JFrame {
         nameTBox = new javax.swing.JTextField();
         dobTBox = new javax.swing.JTextField();
         addressTBox = new javax.swing.JTextField();
-        SignUPBtn = new javax.swing.JButton();
         emailLbl = new javax.swing.JLabel();
         emailTBox = new javax.swing.JTextField();
 
@@ -69,22 +72,6 @@ public class SignUp extends javax.swing.JFrame {
         MenuPNL.setPreferredSize(new java.awt.Dimension(250, 450));
         MenuPNL.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        SignUp.setBackground(new java.awt.Color(238, 210, 156));
-        SignUp.setPreferredSize(new java.awt.Dimension(250, 100));
-        SignUp.setRequestFocusEnabled(false);
-        SignUp.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                SignUpMouseClicked(evt);
-            }
-        });
-        SignUp.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        DeliveryDLbl.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        DeliveryDLbl.setText("Delivery Details");
-        SignUp.add(DeliveryDLbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 40, -1, -1));
-
-        MenuPNL.add(SignUp, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
-
         MainM.setBackground(new java.awt.Color(238, 210, 156));
         MainM.setPreferredSize(new java.awt.Dimension(250, 100));
         MainM.setLayout(new java.awt.BorderLayout());
@@ -99,6 +86,12 @@ public class SignUp extends javax.swing.JFrame {
         MainM.add(MainMLbl, java.awt.BorderLayout.CENTER);
 
         MenuPNL.add(MainM, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 350, -1, -1));
+
+        SignUPBtn.setBackground(new java.awt.Color(238, 210, 156));
+        SignUPBtn.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        SignUPBtn.setText("Sign-Up");
+        SignUPBtn.addActionListener(this::SignUPBtnActionPerformed);
+        MenuPNL.add(SignUPBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 250, 110));
 
         getContentPane().add(MenuPNL, java.awt.BorderLayout.LINE_START);
 
@@ -126,10 +119,6 @@ public class SignUp extends javax.swing.JFrame {
         addressTBox.addActionListener(this::addressTBoxActionPerformed);
         InfoPNL.add(addressTBox, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 180, 370, 40));
 
-        SignUPBtn.setText("Sign-Up");
-        SignUPBtn.addActionListener(this::SignUPBtnActionPerformed);
-        InfoPNL.add(SignUPBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 330, 180, 60));
-
         emailLbl.setFont(new java.awt.Font("Segoe UI", 0, 22)); // NOI18N
         emailLbl.setText("Email:");
         InfoPNL.add(emailLbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 240, 60, -1));
@@ -155,23 +144,38 @@ public class SignUp extends javax.swing.JFrame {
     }//GEN-LAST:event_nameTBoxActionPerformed
 
     private void SignUPBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SignUPBtnActionPerformed
-      Volunteer volunteer1 = new Volunteer(
-            nameTBox.getText(),
-            emailTBox.getText(),
-            addressTBox.getText()
+      currentVolunteer = new Volunteer(
+          nameTBox.getText(),
+          emailTBox.getText(),
+          addressTBox.getText()
       );
       
-      volunteers.add(volunteer1);
-      System.out.println(volunteers.size());
+      volunteers.add(currentVolunteer);
       
-    }//GEN-LAST:event_SignUPBtnActionPerformed
+      File f;
+        FileOutputStream fStream;
+        ObjectOutputStream oStream;
 
-    private void SignUpMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_SignUpMouseClicked
-         DeliveryDetails dd = new DeliveryDetails();
-		dd.setLocation(this.getLocation());
-		dd.setVisible(true);
-		this.dispose();           
-    }//GEN-LAST:event_SignUpMouseClicked
+        try {
+            f = new File("volunteers.dat");
+            fStream = new FileOutputStream(f);
+            oStream = new ObjectOutputStream(fStream);
+            oStream.writeObject(SignUp.volunteers);
+            oStream.close();
+        }
+        catch(IOException e)
+        {
+            JOptionPane.showMessageDialog(
+        this,
+                    "Error saving volunteers"
+            );
+        }
+      
+      DeliveryDetails dd = new DeliveryDetails(currentVolunteer);
+                dd.setLocation(this.getLocation());
+                dd.setVisible(true);
+                this.dispose();   
+    }//GEN-LAST:event_SignUPBtnActionPerformed
 
     private void MainMLblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_MainMLblMouseClicked
         MainMenuGUI mm = new MainMenuGUI();
@@ -211,7 +215,6 @@ public class SignUp extends javax.swing.JFrame {
 	}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel DeliveryDLbl;
     private javax.swing.JPanel HeaderPNL;
     private javax.swing.JLabel HeaderTXT;
     private javax.swing.JPanel InfoPNL;
@@ -219,7 +222,6 @@ public class SignUp extends javax.swing.JFrame {
     private javax.swing.JLabel MainMLbl;
     private javax.swing.JPanel MenuPNL;
     private javax.swing.JButton SignUPBtn;
-    private javax.swing.JPanel SignUp;
     private javax.swing.JLabel addressLbl;
     private javax.swing.JTextField addressTBox;
     private javax.swing.JLabel dobLbl;

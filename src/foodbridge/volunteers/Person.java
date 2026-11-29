@@ -3,12 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package foodbridge.volunteers;
-
+import java.io.Serializable;
 /**
  *
  * @author Uchej
  */
-public class Person {
+public class Person implements Serializable {
+    
     protected String name;
     protected String email;
 
@@ -16,5 +17,11 @@ public class Person {
         this.name = name;
         this.email = email;
     }
+
+    public String getName() {
+        return name;
+    }
+    
+    
 
 }

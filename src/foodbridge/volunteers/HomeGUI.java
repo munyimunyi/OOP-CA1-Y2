@@ -40,6 +40,8 @@ public class HomeGUI extends javax.swing.JFrame {
         SignUpLbl = new javax.swing.JLabel();
         MainM = new javax.swing.JPanel();
         MainMLbl = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
         InfoPNL = new javax.swing.JPanel();
         Information = new javax.swing.JScrollPane();
         jTextArea1 = new javax.swing.JTextArea();
@@ -92,6 +94,19 @@ public class HomeGUI extends javax.swing.JFrame {
 
         MenuPNL.add(MainM, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 350, -1, -1));
 
+        jPanel1.setBackground(new java.awt.Color(238, 210, 156));
+        jPanel1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jPanel1MouseClicked(evt);
+            }
+        });
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        jLabel1.setText("Location Search");
+        jPanel1.add(jLabel1);
+
+        MenuPNL.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 171, 250, 104));
+
         getContentPane().add(MenuPNL, java.awt.BorderLayout.LINE_START);
 
         InfoPNL.setBackground(new java.awt.Color(255, 252, 216));
@@ -132,6 +147,13 @@ public class HomeGUI extends javax.swing.JFrame {
                 this.dispose();
     }//GEN-LAST:event_MainMLblMouseClicked
 
+    private void jPanel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel1MouseClicked
+       LocationSearch ls = new LocationSearch();
+                ls.setLocation(this.getLocation());
+                ls.setVisible(true);
+                this.dispose();
+    }//GEN-LAST:event_jPanel1MouseClicked
+
 	/**
 	 * @param args the command line arguments
 	 */
@@ -168,6 +190,8 @@ public class HomeGUI extends javax.swing.JFrame {
     private javax.swing.JPanel SignUp;
     private javax.swing.JLabel SignUpEx;
     private javax.swing.JLabel SignUpLbl;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JTextArea jTextArea1;
     // End of variables declaration//GEN-END:variables
 }

@@ -6,7 +6,7 @@ package foodbridge.volunteers;
 
 /**
  *
- * @author Uchej
+ * @author Uchejr
  */
 public class Delivery {
     private String pickupLocation;
@@ -15,5 +15,13 @@ public class Delivery {
     public Delivery(String pickupLocation, String deliveryLocation) {
         this.pickupLocation = pickupLocation;
         this.deliveryLocation = deliveryLocation;
+    }
+    
+    public String getPickupLocation() {
+        return pickupLocation;
+    }
+
+    public String getDeliveryLocation() {
+        return deliveryLocation;
     }
 }

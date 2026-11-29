@@ -16,13 +16,17 @@ import javax.swing.JOptionPane;
 public class DeliveryCount extends javax.swing.JFrame {
 
 	private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DeliveryCount.class.getName());
-
+            
+        private Volunteer currentVolunteer;
 	/**
 	 * Creates new form HomeGUI
 	 */
-	public DeliveryCount() {
-		initComponents();
-	}
+	public DeliveryCount(Volunteer currentVolunteer) {
+            initComponents();
+            this.currentVolunteer = currentVolunteer;
+            jSpinner1.setValue(currentVolunteer.getDeliveriesCompleted());
+
+        }
 
 	/**
 	 * This method is called from within the constructor to initialize the form.
@@ -39,14 +43,15 @@ public class DeliveryCount extends javax.swing.JFrame {
         SignUp = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         MainM = new javax.swing.JPanel();
+        confirmBtn = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         InfoPNL = new javax.swing.JPanel();
         Information = new javax.swing.JScrollPane();
         jTextArea1 = new javax.swing.JTextArea();
         jLabel3 = new javax.swing.JLabel();
         jSpinner1 = new javax.swing.JSpinner();
-        jButton1 = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
+        jTextField1 = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -55,7 +60,7 @@ public class DeliveryCount extends javax.swing.JFrame {
         HeaderPNL.setLayout(new java.awt.BorderLayout());
 
         HeaderTXT.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        HeaderTXT.setText("                                         Volunteer Needed");
+        HeaderTXT.setText("                                 Confirmation Of Delivery");
         HeaderPNL.add(HeaderTXT, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(HeaderPNL, java.awt.BorderLayout.PAGE_START);
@@ -83,6 +88,13 @@ public class DeliveryCount extends javax.swing.JFrame {
         MainM.setBackground(new java.awt.Color(238, 210, 156));
         MainM.setPreferredSize(new java.awt.Dimension(250, 100));
         MainM.setLayout(new java.awt.BorderLayout());
+
+        confirmBtn.setBackground(new java.awt.Color(238, 210, 156));
+        confirmBtn.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        confirmBtn.setText("Confirm Delivery");
+        confirmBtn.addActionListener(this::confirmBtnActionPerformed);
+        MainM.add(confirmBtn, java.awt.BorderLayout.CENTER);
+
         MenuPNL.add(MainM, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 350, -1, -1));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
@@ -101,6 +113,7 @@ public class DeliveryCount extends javax.swing.JFrame {
 
         Information.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 1, 1, 1, new java.awt.Color(255, 252, 216)));
 
+        jTextArea1.setEditable(false);
         jTextArea1.setBackground(new java.awt.Color(255, 252, 216));
         jTextArea1.setColumns(20);
         jTextArea1.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
@@ -110,25 +123,46 @@ public class DeliveryCount extends javax.swing.JFrame {
 
         InfoPNL.add(Information, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 10, 370, 430));
 
-        jLabel3.setText("jLabel3");
-        InfoPNL.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 160, -1));
-        InfoPNL.add(jSpinner1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 200, 110, 60));
+        jLabel3.setText("Reciver Signature:");
+        InfoPNL.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 100, -1));
+        InfoPNL.add(jSpinner1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 200, 110, 60));
 
-        jButton1.setText("jButton1");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
-        InfoPNL.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 350, 150, 80));
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel4.setText("Delivery counter");
+        InfoPNL.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 170, -1, -1));
 
-        jLabel4.setText("Label");
-        InfoPNL.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 170, -1, -1));
+        jTextField1.addActionListener(this::jTextField1ActionPerformed);
+        InfoPNL.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 120, -1));
 
         getContentPane().add(InfoPNL, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    private void confirmBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmBtnActionPerformed
+        currentVolunteer.completeDelivery();
+        int count = currentVolunteer.getDeliveriesCompleted();
+        jSpinner1.setValue(count);
+
+       if(count >= 6){
+            Award communityHero =
+                new Award("Community Hero", 6);
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Congratulations! You earned the "
+                + communityHero.getAwardName()
+                + " Award!"
+            );
+        }
+
+        DeliveryDetails dd = new DeliveryDetails(currentVolunteer);
+
+        dd.setLocation(this.getLocation());
+        dd.setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_confirmBtnActionPerformed
 
     private void jLabel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel2MouseClicked
         MainMenuGUI mm = new MainMenuGUI();
@@ -143,6 +177,10 @@ public class DeliveryCount extends javax.swing.JFrame {
                 hg.setVisible(true);
                 this.dispose();
     }//GEN-LAST:event_SignUpMouseClicked
+
+    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField1ActionPerformed
 
 	/**
 	 * @param args the command line arguments
@@ -166,7 +204,7 @@ public class DeliveryCount extends javax.swing.JFrame {
 		//</editor-fold>
 
 		/* Create and display the form */
-		java.awt.EventQueue.invokeLater(() -> new DeliveryCount().setVisible(true));
+		//java.awt.EventQueue.invokeLater(() -> new DeliveryCount().setVisible(true));
 	}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -177,12 +215,13 @@ public class DeliveryCount extends javax.swing.JFrame {
     private javax.swing.JPanel MainM;
     private javax.swing.JPanel MenuPNL;
     private javax.swing.JPanel SignUp;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton confirmBtn;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JSpinner jSpinner1;
     private javax.swing.JTextArea jTextArea1;
+    private javax.swing.JTextField jTextField1;
     // End of variables declaration//GEN-END:variables
 }
