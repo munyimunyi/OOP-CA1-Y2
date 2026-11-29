@@ -29,87 +29,85 @@ public class CreateRequestForm extends javax.swing.JFrame {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
-        jLabel5 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jButton1 = new javax.swing.JButton();
+        lblRequesterName = new javax.swing.JLabel();
+        txtRequesterName = new javax.swing.JTextField();
+        lblDonationId = new javax.swing.JLabel();
+        txtDonationId = new javax.swing.JTextField();
+        lblFoodType = new javax.swing.JLabel();
+        txtFoodType = new javax.swing.JTextField();
+        lblQuantity = new javax.swing.JLabel();
+        txtQuantity = new javax.swing.JTextField();
+        lblRequestType = new javax.swing.JLabel();
+        cmbRequestType = new javax.swing.JComboBox<>();
+        btnSubmitRequest = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        txtExtraDetails = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jLabel1.setText("Create Food Request");
 
-        jLabel2.setText("Request Name");
+        lblRequesterName.setText("Request Name");
 
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
+        txtRequesterName.addActionListener(this::txtRequesterNameActionPerformed);
 
-        jLabel3.setText("DonationID");
+        lblDonationId.setText("DonationID");
 
-        jLabel4.setText("Food Type");
+        lblFoodType.setText("Food Type");
 
-        jTextField3.addActionListener(this::jTextField3ActionPerformed);
+        txtFoodType.addActionListener(this::txtFoodTypeActionPerformed);
 
-        jLabel5.setText("Quantity Required");
+        lblQuantity.setText("Quantity Required");
 
-        jLabel6.setText("Request Type");
+        lblRequestType.setText("Request Type");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Individual", "Organisation" }));
+        cmbRequestType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Individual", "Organisation" }));
 
-        jButton1.setText("Submit Request");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        btnSubmitRequest.setText("Submit Request");
+        btnSubmitRequest.addActionListener(this::btnSubmitRequestActionPerformed);
 
         jButton2.setText("Back to Menu");
         jButton2.addActionListener(this::jButton2ActionPerformed);
+
+        jLabel2.setText("Household Size / Organisation Type");
+
+        txtExtraDetails.addActionListener(this::txtExtraDetailsActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(jLabel1)
+                        .addGap(78, 78, 78))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(129, 129, 129)
-                        .addComponent(jLabel1))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblQuantity)
+                            .addComponent(lblDonationId)
+                            .addComponent(lblRequesterName)
+                            .addComponent(lblFoodType)
+                            .addComponent(txtRequesterName, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnSubmitRequest)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel2)
+                            .addComponent(lblRequestType)
+                            .addComponent(cmbRequestType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(txtFoodType, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 145, Short.MAX_VALUE)
+                                .addComponent(txtDonationId, javax.swing.GroupLayout.Alignment.LEADING)))
+                        .addContainerGap(43, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel2))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel5))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel3))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel4))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(jTextField4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 139, Short.MAX_VALUE)
-                            .addComponent(jTextField3, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jTextField2, javax.swing.GroupLayout.Alignment.LEADING)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel6))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jButton1)
-                        .addGap(18, 18, 18)
-                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(454, Short.MAX_VALUE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtExtraDetails, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -117,46 +115,124 @@ public class CreateRequestForm extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(jLabel1)
                 .addGap(4, 4, 4)
-                .addComponent(jLabel2)
+                .addComponent(lblRequesterName)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtRequesterName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel3)
+                .addComponent(lblDonationId)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtDonationId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel4)
+                .addComponent(lblFoodType)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtFoodType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel5)
+                .addComponent(lblQuantity)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel6)
+                .addComponent(lblRequestType)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cmbRequestType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtExtraDetails, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 88, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
+                    .addComponent(btnSubmitRequest)
                     .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(155, Short.MAX_VALUE))
+                .addGap(21, 21, 21))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void txtRequesterNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtRequesterNameActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_txtRequesterNameActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    private void btnSubmitRequestActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitRequestActionPerformed
 
-    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
+try {
+    String name = txtRequesterName.getText().trim();
+    String foodType = txtFoodType.getText().trim();
+    String extra = txtExtraDetails.getText().trim();
+    String donationText = txtDonationId.getText().trim();
+    String quantityText = txtQuantity.getText().trim();
+
+    if (name.isEmpty() || foodType.isEmpty()
+            || extra.isEmpty() || donationText.isEmpty()
+            || quantityText.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Please fill in all fields.");
+        return;
+    }
+
+    int donationId = Integer.parseInt(donationText);
+    int quantity = Integer.parseInt(quantityText);
+
+    if (donationId <= 0 || quantity <= 0) {
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Donation ID and quantity must be positive.");
+        return;
+    }
+
+    RequestManager manager = RequestSession.getManager();
+    int requestId = manager.getNextRequestId();
+
+    String type = cmbRequestType.getSelectedItem().toString();
+
+    FoodRequest request;
+
+    if (type.equals("Individual")) {
+        int householdSize = Integer.parseInt(extra);
+
+        if (householdSize <= 0) {
+            throw new NumberFormatException();
+        }
+
+        request = new IndividualRequest(
+                requestId, donationId, name,
+                foodType, quantity, householdSize);
+
+    } else if (type.equals("Organisation")) {
+        request = new OrganisationRequest(
+                requestId, donationId, name,
+                foodType, quantity, extra);
+
+    } else {
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Please select a valid request type.");
+        return;
+    }
+
+    manager.addRequest(request);
+    
+try {
+    RequestSession.saveToFile();
+} catch (java.io.IOException e) {
+    javax.swing.JOptionPane.showMessageDialog(
+        this,
+        "Request added, but saving failed: "
+        + e.getMessage());
+    return;
+}
+
+
+    javax.swing.JOptionPane.showMessageDialog(
+            this, "Request created successfully! ID: " + requestId);
+
+} catch (NumberFormatException e) {
+    javax.swing.JOptionPane.showMessageDialog(
+            this, "Please enter valid numbers.");
+}
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField3ActionPerformed
+    }//GEN-LAST:event_btnSubmitRequestActionPerformed
+
+    private void txtFoodTypeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFoodTypeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtFoodTypeActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         
@@ -164,6 +240,10 @@ new FoodRequestMenu().setVisible(true);
 this.dispose();
 
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void txtExtraDetailsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtExtraDetailsActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtExtraDetailsActionPerformed
 
     /**
      * @param args the command line arguments
@@ -191,18 +271,20 @@ this.dispose();
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton btnSubmitRequest;
+    private javax.swing.JComboBox<String> cmbRequestType;
     private javax.swing.JButton jButton2;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
+    private javax.swing.JLabel lblDonationId;
+    private javax.swing.JLabel lblFoodType;
+    private javax.swing.JLabel lblQuantity;
+    private javax.swing.JLabel lblRequestType;
+    private javax.swing.JLabel lblRequesterName;
+    private javax.swing.JTextField txtDonationId;
+    private javax.swing.JTextField txtExtraDetails;
+    private javax.swing.JTextField txtFoodType;
+    private javax.swing.JTextField txtQuantity;
+    private javax.swing.JTextField txtRequesterName;
     // End of variables declaration//GEN-END:variables
 }

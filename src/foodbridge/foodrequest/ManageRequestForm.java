@@ -17,7 +17,32 @@ public class ManageRequestForm extends javax.swing.JFrame {
      */
     public ManageRequestForm() {
         initComponents();
+        refreshTable();
     }
+    
+private void refreshTable() {
+
+    javax.swing.table.DefaultTableModel model =
+        (javax.swing.table.DefaultTableModel)
+        tblRequests.getModel();
+
+    // Clear existing rows
+    model.setRowCount(0);
+
+    // Display all food requests
+    for (FoodRequest request :
+            RequestSession.getManager().getRequests()) {
+
+        model.addRow(new Object[]{
+            request.getRequestId(),
+            request.getDonationId(),
+            request.getRequesterName(),
+            request.getQuantity(),
+            request.getStatus()
+        });
+    }
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -29,27 +54,26 @@ public class ManageRequestForm extends javax.swing.JFrame {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
+        lblSearchId = new javax.swing.JLabel();
+        txtSearchId = new javax.swing.JTextField();
+        btnSearch = new javax.swing.JButton();
+        scrollRequests = new javax.swing.JScrollPane();
+        tblRequests = new javax.swing.JTable();
+        btnUpdateStatus = new javax.swing.JButton();
+        btnCancelRequest = new javax.swing.JButton();
+        btnCreateNew = new javax.swing.JButton();
+        btnBackToMenu = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jLabel1.setText("Manage Food Requests");
 
-        jLabel2.setText("Search by Request ID");
+        lblSearchId.setText("Search by Request ID");
 
-        jTextField1.setText("Enter Request ID");
+        btnSearch.setText("Search");
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
 
-        jButton1.setText("Search");
-
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblRequests.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
                 {null, null, null, null, null},
@@ -60,18 +84,19 @@ public class ManageRequestForm extends javax.swing.JFrame {
                 "ID", "Donation", "Name", "Qty", "Status"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        scrollRequests.setViewportView(tblRequests);
 
-        jButton2.setText("Update Status");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        btnUpdateStatus.setText("Update Status");
+        btnUpdateStatus.addActionListener(this::btnUpdateStatusActionPerformed);
 
-        jButton3.setText("Cancel Request");
+        btnCancelRequest.setText("Cancel Request");
+        btnCancelRequest.addActionListener(this::btnCancelRequestActionPerformed);
 
-        jButton4.setText("Create New Request");
-        jButton4.addActionListener(this::jButton4ActionPerformed);
+        btnCreateNew.setText("Create New Request");
+        btnCreateNew.addActionListener(this::btnCreateNewActionPerformed);
 
-        jButton5.setText("Back to Menu");
-        jButton5.addActionListener(this::jButton5ActionPerformed);
+        btnBackToMenu.setText("Back to Menu");
+        btnBackToMenu.addActionListener(this::btnBackToMenuActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -82,73 +107,207 @@ public class ManageRequestForm extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 303, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(scrollRequests, javax.swing.GroupLayout.PREFERRED_SIZE, 303, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jButton5, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButton3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addComponent(jButton1)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(347, 347, 347)
-                        .addComponent(jLabel1))
+                                .addComponent(btnBackToMenu, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnCancelRequest, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(btnSearch)))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jLabel2))
+                        .addComponent(lblSearchId))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(jButton2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jButton4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addComponent(btnUpdateStatus, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnCreateNew, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(208, 399, Short.MAX_VALUE))
+                        .addComponent(txtSearchId, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(194, 194, 194)
+                        .addComponent(jLabel1)))
+                .addContainerGap(240, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2)
+                .addGap(12, 12, 12)
+                .addComponent(lblSearchId)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1))
+                    .addComponent(txtSearchId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearch))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(scrollRequests, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton2)
+                        .addComponent(btnUpdateStatus)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton4))
+                        .addComponent(btnCreateNew))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton3)
+                        .addComponent(btnCancelRequest)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton5)))
-                .addContainerGap(280, Short.MAX_VALUE))
+                        .addComponent(btnBackToMenu)))
+                .addContainerGap(65, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    private void btnUpdateStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateStatusActionPerformed
+ 
+int row = tblRequests.getSelectedRow();
 
-    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+if (row == -1) {
+    javax.swing.JOptionPane.showMessageDialog(
+        this, "Please select a request first.");
+    return;
+}
+
+int modelRow = tblRequests.convertRowIndexToModel(row);
+
+int id = Integer.parseInt(
+    tblRequests.getModel().getValueAt(modelRow, 0).toString()
+);
+
+String[] statuses = {"Pending", "Approved", "Collected"};
+
+String status = (String)
+    javax.swing.JOptionPane.showInputDialog(
+        this,
+        "Select the new request status:",
+        "Update Status",
+        javax.swing.JOptionPane.QUESTION_MESSAGE,
+        null,
+        statuses,
+        statuses[0]
+    );
+
+if (status != null) {
+    boolean updated =
+        RequestSession.getManager().updateStatus(id, status);
+
+    if (updated) {
+        try {
+            RequestSession.saveToFile();
+            refreshTable();
+
+            javax.swing.JOptionPane.showMessageDialog(
+                this, "Status updated successfully!");
+        } catch (java.io.IOException e) {
+            refreshTable();
+            javax.swing.JOptionPane.showMessageDialog(
+                this, "Status changed in memory, but saving failed: "
+                + e.getMessage());
+        }
+    }
+}
+       // TODO add your handling code here:
+    }//GEN-LAST:event_btnUpdateStatusActionPerformed
+
+    private void btnBackToMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackToMenuActionPerformed
 
 new FoodRequestMenu().setVisible(true);
 this.dispose();
 
-    }//GEN-LAST:event_jButton5ActionPerformed
+    }//GEN-LAST:event_btnBackToMenuActionPerformed
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+    private void btnCreateNewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateNewActionPerformed
 
 new CreateRequestForm().setVisible(true);
 this.dispose();
 
-    }//GEN-LAST:event_jButton4ActionPerformed
+    }//GEN-LAST:event_btnCreateNewActionPerformed
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+ 
+try {
+    String input = txtSearchId.getText().trim();
+
+    // If empty, show all requests
+    if (input.isEmpty()) {
+        refreshTable();
+        return;
+    }
+
+    int id = Integer.parseInt(input);
+
+    FoodRequest request =
+        RequestSession.getManager().searchRequest(id);
+
+    javax.swing.table.DefaultTableModel model =
+        (javax.swing.table.DefaultTableModel)
+        tblRequests.getModel();
+
+    model.setRowCount(0);
+
+    if (request != null) {
+        model.addRow(new Object[]{
+            request.getRequestId(),
+            request.getDonationId(),
+            request.getRequesterName(),
+            request.getQuantity(),
+            request.getStatus()
+        });
+    } else {
+        javax.swing.JOptionPane.showMessageDialog(
+            this, "No request found with ID: " + id);
+    }
+
+} catch (NumberFormatException e) {
+    javax.swing.JOptionPane.showMessageDialog(
+        this, "Please enter a valid Request ID.");
+}
+       // TODO add your handling code here:
+    }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void btnCancelRequestActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelRequestActionPerformed
+ 
+int row = tblRequests.getSelectedRow();
+
+if (row == -1) {
+    javax.swing.JOptionPane.showMessageDialog(
+        this, "Please select a request to cancel.");
+    return;
+}
+
+int modelRow = tblRequests.convertRowIndexToModel(row);
+
+int id = Integer.parseInt(
+    tblRequests.getModel().getValueAt(modelRow, 0).toString()
+);
+
+int confirm = javax.swing.JOptionPane.showConfirmDialog(
+    this,
+    "Are you sure you want to cancel Request ID " + id + "?",
+    "Confirm Cancellation",
+    javax.swing.JOptionPane.YES_NO_OPTION
+);
+
+if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+
+    boolean deleted =
+        RequestSession.getManager().deleteRequest(id);
+
+    if (deleted) {
+        try {
+            RequestSession.saveToFile();
+            refreshTable();
+
+            javax.swing.JOptionPane.showMessageDialog(
+                this, "Request cancelled successfully!");
+        } catch (java.io.IOException e) {
+            refreshTable();
+            javax.swing.JOptionPane.showMessageDialog(
+                this, "Request removed in memory, but saving failed: "
+                + e.getMessage());
+        }
+    }
+}
+       // TODO add your handling code here:
+    }//GEN-LAST:event_btnCancelRequestActionPerformed
 
     /**
      * @param args the command line arguments
@@ -176,15 +335,15 @@ this.dispose();
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
+    private javax.swing.JButton btnBackToMenu;
+    private javax.swing.JButton btnCancelRequest;
+    private javax.swing.JButton btnCreateNew;
+    private javax.swing.JButton btnSearch;
+    private javax.swing.JButton btnUpdateStatus;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JLabel lblSearchId;
+    private javax.swing.JScrollPane scrollRequests;
+    private javax.swing.JTable tblRequests;
+    private javax.swing.JTextField txtSearchId;
     // End of variables declaration//GEN-END:variables
 }

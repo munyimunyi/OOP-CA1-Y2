@@ -100,6 +100,24 @@ public class RequestManager implements RequestFileStorage {
             requests = (ArrayList<FoodRequest>) input.readObject();
         }
     }
+    
+public int getNextRequestId() {
+    int maxId = 0;
+
+    for (FoodRequest request : requests) {
+        if (request.getRequestId() > maxId) {
+            maxId = request.getRequestId();
+        }
+    }
+
+    return maxId + 1;
+}
+
+    
+public ArrayList<FoodRequest> getRequests() {
+    return new ArrayList<>(requests);
+}
+
 }
 
 
