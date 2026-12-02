@@ -161,7 +161,7 @@ public class PreviewDonationGUI extends javax.swing.JFrame {
         infoArea.setPreferredSize(new java.awt.Dimension(550, 450));
         infoArea.setLayout(new java.awt.GridBagLayout());
 
-        searchLbl.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        searchLbl.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         searchLbl.setText("Search by Food or Donor name | Delete by ID");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -227,6 +227,8 @@ public class PreviewDonationGUI extends javax.swing.JFrame {
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
         infoArea.add(deleteBTN, gridBagConstraints);
+
+        searchdeleteTF.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;

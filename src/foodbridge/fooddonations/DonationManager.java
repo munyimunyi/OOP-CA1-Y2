@@ -73,13 +73,6 @@ public class DonationManager {
 		for (int i = 0; i < donations.size(); i++) {
 			if (donations.get(i).getDonationID() == id) {
 				donations.remove(i);
-
-				// assumes list in ID order (works because IDs are given in sequence)
-				for (int j = 0; j < donations.size(); j++) {
-					donations.get(j).setDonationID(j + 1);
-				}
-				
-				nextID = donations.size() + 1; // keep donations continuing from last ID
 				save();
 				return true;
 			}
