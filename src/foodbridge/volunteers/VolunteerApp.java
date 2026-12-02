@@ -11,7 +11,7 @@ package foodbridge.volunteers;
 public class VolunteerApp{
     
      public static void main(String[] args) {
-         HomeGUI myGui = new HomeGUI();
+         Home myGui = new Home();
          myGui.setVisible(true);
          
      }

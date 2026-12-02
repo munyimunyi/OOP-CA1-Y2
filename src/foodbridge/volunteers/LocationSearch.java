@@ -85,6 +85,7 @@ public class LocationSearch extends javax.swing.JFrame {
         MenuPNL.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         SignUp.setBackground(new java.awt.Color(238, 210, 156));
+        SignUp.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         SignUp.setPreferredSize(new java.awt.Dimension(250, 100));
         SignUp.setRequestFocusEnabled(false);
         SignUp.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -103,16 +104,18 @@ public class LocationSearch extends javax.swing.JFrame {
         MainM.setBackground(new java.awt.Color(238, 210, 156));
         MainM.setPreferredSize(new java.awt.Dimension(250, 100));
         MainM.setLayout(new java.awt.BorderLayout());
-        MenuPNL.add(MainM, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 350, -1, -1));
 
         MainMLbl.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         MainMLbl.setText("         Main Menu");
+        MainMLbl.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         MainMLbl.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 MainMLblMouseClicked(evt);
             }
         });
-        MenuPNL.add(MainMLbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, 250, 100));
+        MainM.add(MainMLbl, java.awt.BorderLayout.CENTER);
+
+        MenuPNL.add(MainM, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 350, -1, -1));
 
         getContentPane().add(MenuPNL, java.awt.BorderLayout.LINE_START);
 

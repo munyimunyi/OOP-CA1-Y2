@@ -101,6 +101,7 @@ public class DeliveryDetails extends javax.swing.JFrame {
         MenuPNL.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         Delivery.setBackground(new java.awt.Color(238, 210, 156));
+        Delivery.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         Delivery.setPreferredSize(new java.awt.Dimension(250, 100));
         Delivery.setRequestFocusEnabled(false);
         Delivery.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -122,6 +123,7 @@ public class DeliveryDetails extends javax.swing.JFrame {
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel2.setText("         Main Menu");
+        jLabel2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel2MouseClicked(evt);
@@ -132,6 +134,7 @@ public class DeliveryDetails extends javax.swing.JFrame {
         MenuPNL.add(MainM, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 350, -1, -1));
 
         jPanel1.setBackground(new java.awt.Color(238, 210, 156));
+        jPanel1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jPanel1.setPreferredSize(new java.awt.Dimension(159, 32));
         jPanel1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -144,7 +147,7 @@ public class DeliveryDetails extends javax.swing.JFrame {
         jLabel5.setText("Location Search");
         jPanel1.add(jLabel5, new java.awt.GridBagConstraints());
 
-        MenuPNL.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, 250, 103));
+        MenuPNL.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 180, 250, 103));
 
         getContentPane().add(MenuPNL, java.awt.BorderLayout.LINE_START);
 

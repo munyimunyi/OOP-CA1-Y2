@@ -70,6 +70,7 @@ public class DeliveryCount extends javax.swing.JFrame {
         MenuPNL.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         SignUp.setBackground(new java.awt.Color(238, 210, 156));
+        SignUp.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         SignUp.setPreferredSize(new java.awt.Dimension(250, 100));
         SignUp.setRequestFocusEnabled(false);
         SignUp.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -92,6 +93,7 @@ public class DeliveryCount extends javax.swing.JFrame {
         confirmBtn.setBackground(new java.awt.Color(238, 210, 156));
         confirmBtn.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         confirmBtn.setText("Confirm Delivery");
+        confirmBtn.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         confirmBtn.addActionListener(this::confirmBtnActionPerformed);
         MainM.add(confirmBtn, java.awt.BorderLayout.CENTER);
 
@@ -99,6 +101,7 @@ public class DeliveryCount extends javax.swing.JFrame {
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel2.setText("         Main Menu");
+        jLabel2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel2MouseClicked(evt);
@@ -172,7 +175,7 @@ public class DeliveryCount extends javax.swing.JFrame {
     }//GEN-LAST:event_jLabel2MouseClicked
 
     private void SignUpMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_SignUpMouseClicked
-        HomeGUI hg = new HomeGUI();
+        Home hg = new Home();
                 hg.setLocation(this.getLocation());
                 hg.setVisible(true);
                 this.dispose();

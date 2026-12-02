@@ -73,6 +73,7 @@ public class SignUp extends javax.swing.JFrame {
         MenuPNL.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         MainM.setBackground(new java.awt.Color(238, 210, 156));
+        MainM.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         MainM.setPreferredSize(new java.awt.Dimension(250, 100));
         MainM.setLayout(new java.awt.BorderLayout());
 
@@ -90,6 +91,7 @@ public class SignUp extends javax.swing.JFrame {
         SignUPBtn.setBackground(new java.awt.Color(238, 210, 156));
         SignUPBtn.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         SignUPBtn.setText("Sign-Up");
+        SignUPBtn.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         SignUPBtn.addActionListener(this::SignUPBtnActionPerformed);
         MenuPNL.add(SignUPBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 250, 110));
 
