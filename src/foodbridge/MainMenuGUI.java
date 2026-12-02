@@ -33,19 +33,36 @@ public class MainMenuGUI extends javax.swing.JFrame {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
+        Header = new javax.swing.JPanel();
+        headerText = new javax.swing.JLabel();
+        Menu = new javax.swing.JPanel();
         foodDonationPage = new javax.swing.JButton();
         foodRequestsPage = new javax.swing.JButton();
         volunteerPage = new javax.swing.JButton();
-        placeBottom = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 32767));
         exitBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
         setSize(new java.awt.Dimension(800, 500));
-        getContentPane().setLayout(new java.awt.GridBagLayout());
 
+        Header.setBackground(new java.awt.Color(222, 166, 58));
+        Header.setPreferredSize(new java.awt.Dimension(800, 50));
+        Header.setLayout(new java.awt.BorderLayout());
+
+        headerText.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        headerText.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        headerText.setText("Main Menu");
+        Header.add(headerText, java.awt.BorderLayout.CENTER);
+
+        getContentPane().add(Header, java.awt.BorderLayout.PAGE_START);
+
+        Menu.setBackground(new java.awt.Color(238, 210, 156));
+        Menu.setLayout(new java.awt.GridBagLayout());
+
+        foodDonationPage.setBackground(new java.awt.Color(238, 210, 156));
         foodDonationPage.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         foodDonationPage.setText("Food Donations");
+        foodDonationPage.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         foodDonationPage.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 foodDonationPageMouseClicked(evt);
@@ -54,15 +71,18 @@ public class MainMenuGUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.ipadx = 10;
         gridBagConstraints.ipady = 10;
         gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(10, 10, 0, 10);
-        getContentPane().add(foodDonationPage, gridBagConstraints);
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
+        Menu.add(foodDonationPage, gridBagConstraints);
 
+        foodRequestsPage.setBackground(new java.awt.Color(238, 210, 156));
         foodRequestsPage.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         foodRequestsPage.setText("Food Requests");
+        foodRequestsPage.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         foodRequestsPage.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 foodRequestsPageMouseClicked(evt);
@@ -71,15 +91,18 @@ public class MainMenuGUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.ipadx = 10;
         gridBagConstraints.ipady = 10;
         gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(10, 10, 0, 10);
-        getContentPane().add(foodRequestsPage, gridBagConstraints);
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
+        Menu.add(foodRequestsPage, gridBagConstraints);
 
+        volunteerPage.setBackground(new java.awt.Color(238, 210, 156));
         volunteerPage.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         volunteerPage.setText("Volunteers");
+        volunteerPage.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         volunteerPage.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 volunteerPageMouseClicked(evt);
@@ -88,22 +111,18 @@ public class MainMenuGUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.ipadx = 10;
         gridBagConstraints.ipady = 10;
         gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(10, 10, 0, 10);
-        getContentPane().add(volunteerPage, gridBagConstraints);
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
-        getContentPane().add(placeBottom, gridBagConstraints);
+        Menu.add(volunteerPage, gridBagConstraints);
 
+        exitBtn.setBackground(new java.awt.Color(238, 210, 156));
         exitBtn.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         exitBtn.setText("Exit");
+        exitBtn.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         exitBtn.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 exitBtnMouseClicked(evt);
@@ -111,16 +130,18 @@ public class MainMenuGUI extends javax.swing.JFrame {
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 4;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.ipadx = 10;
         gridBagConstraints.ipady = 10;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTH;
         gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
-        getContentPane().add(exitBtn, gridBagConstraints);
+        Menu.add(exitBtn, gridBagConstraints);
 
-        pack();
+        getContentPane().add(Menu, java.awt.BorderLayout.CENTER);
+
+        setSize(new java.awt.Dimension(800, 500));
     }// </editor-fold>//GEN-END:initComponents
 
     private void foodDonationPageMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_foodDonationPageMouseClicked
@@ -130,23 +151,23 @@ public class MainMenuGUI extends javax.swing.JFrame {
 		this.dispose();
     }//GEN-LAST:event_foodDonationPageMouseClicked
 
-    private void exitBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_exitBtnMouseClicked
-        System.exit(0);
-    }//GEN-LAST:event_exitBtnMouseClicked
+    private void foodRequestsPageMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_foodRequestsPageMouseClicked
+		FoodRequestMenu frm = new FoodRequestMenu();
+		frm.setLocation(this.getLocation());
+		frm.setVisible(true);
+		this.dispose();
+    }//GEN-LAST:event_foodRequestsPageMouseClicked
 
     private void volunteerPageMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_volunteerPageMouseClicked
-        HomeGUI hgui = new HomeGUI();
+		HomeGUI hgui = new HomeGUI();
 		hgui.setLocation(this.getLocation());
 		hgui.setVisible(true);
 		this.dispose();
     }//GEN-LAST:event_volunteerPageMouseClicked
 
-    private void foodRequestsPageMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_foodRequestsPageMouseClicked
-        FoodRequestMenu frm = new FoodRequestMenu();
-		frm.setLocation(this.getLocation());
-		frm.setVisible(true);
-		this.dispose();
-    }//GEN-LAST:event_foodRequestsPageMouseClicked
+    private void exitBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_exitBtnMouseClicked
+		System.exit(0);
+    }//GEN-LAST:event_exitBtnMouseClicked
 
 	/**
 	 * @param args the command line arguments
@@ -174,10 +195,12 @@ public class MainMenuGUI extends javax.swing.JFrame {
 	}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel Header;
+    private javax.swing.JPanel Menu;
     private javax.swing.JButton exitBtn;
     private javax.swing.JButton foodDonationPage;
     private javax.swing.JButton foodRequestsPage;
-    private javax.swing.Box.Filler placeBottom;
+    private javax.swing.JLabel headerText;
     private javax.swing.JButton volunteerPage;
     // End of variables declaration//GEN-END:variables
 }
