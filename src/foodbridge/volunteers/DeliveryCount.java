@@ -179,7 +179,7 @@ public class DeliveryCount extends javax.swing.JFrame {
     }//GEN-LAST:event_jLabel2MouseClicked
 
     private void SignUpMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_SignUpMouseClicked
-        Home hg = new Home();
+        HomeGUI hg = new HomeGUI();
                 hg.setLocation(this.getLocation());
                 hg.setVisible(true);
                 this.dispose();
