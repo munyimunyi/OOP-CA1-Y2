@@ -4,9 +4,10 @@
  */
 package foodbridge.volunteers;
 
-/**
- *
- * @author Uchej
+/*
+ * Author: Uche Uche
+ * Purpose: Represents an award earned by a
+ * volunteer after reaching a delivery target.
  */
 public class Award {
     private String awardName;

@@ -9,9 +9,11 @@ import java.util.Random;
 
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author Uchej
+/*
+ * Author: Uche Uche
+ * Purpose: Acts as the home screen for the volunteer
+ * section and provides navigation to Sign Up and
+ * Location Search features.
  */
 public class HomeGUI extends javax.swing.JFrame {
 
@@ -40,7 +42,7 @@ public class HomeGUI extends javax.swing.JFrame {
         SignUpLbl = new javax.swing.JLabel();
         MainM = new javax.swing.JPanel();
         MainMLbl = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
+        locationSearch = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         InfoPNL = new javax.swing.JPanel();
         Information = new javax.swing.JScrollPane();
@@ -64,6 +66,7 @@ public class HomeGUI extends javax.swing.JFrame {
         MenuPNL.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         SignUp.setBackground(new java.awt.Color(238, 210, 156));
+        SignUp.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         SignUp.setPreferredSize(new java.awt.Dimension(250, 100));
         SignUp.setRequestFocusEnabled(false);
         SignUp.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -85,6 +88,7 @@ public class HomeGUI extends javax.swing.JFrame {
 
         MainMLbl.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         MainMLbl.setText("         Main Menu");
+        MainMLbl.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         MainMLbl.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 MainMLblMouseClicked(evt);
@@ -94,18 +98,19 @@ public class HomeGUI extends javax.swing.JFrame {
 
         MenuPNL.add(MainM, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 350, -1, -1));
 
-        jPanel1.setBackground(new java.awt.Color(238, 210, 156));
-        jPanel1.addMouseListener(new java.awt.event.MouseAdapter() {
+        locationSearch.setBackground(new java.awt.Color(238, 210, 156));
+        locationSearch.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        locationSearch.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jPanel1MouseClicked(evt);
+                locationSearchMouseClicked(evt);
             }
         });
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel1.setText("Location Search");
-        jPanel1.add(jLabel1);
+        locationSearch.add(jLabel1);
 
-        MenuPNL.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 171, 250, 104));
+        MenuPNL.add(locationSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 170, 250, 104));
 
         getContentPane().add(MenuPNL, java.awt.BorderLayout.LINE_START);
 
@@ -132,7 +137,10 @@ public class HomeGUI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+/*
+ * Opens the Sign Up form where volunteers can
+ * register for food deliveries.
+ */
     private void SignUpMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_SignUpMouseClicked
            SignUp sg = new SignUp();
                 sg.setLocation(this.getLocation());
@@ -146,13 +154,16 @@ public class HomeGUI extends javax.swing.JFrame {
                 mm.setVisible(true);
                 this.dispose();
     }//GEN-LAST:event_MainMLblMouseClicked
-
-    private void jPanel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel1MouseClicked
+/*
+ * Opens the Location Search form where users
+ * can search delivery and collection locations.
+ */
+    private void locationSearchMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_locationSearchMouseClicked
        LocationSearch ls = new LocationSearch();
                 ls.setLocation(this.getLocation());
                 ls.setVisible(true);
                 this.dispose();
-    }//GEN-LAST:event_jPanel1MouseClicked
+    }//GEN-LAST:event_locationSearchMouseClicked
 
 	/**
 	 * @param args the command line arguments
@@ -191,7 +202,7 @@ public class HomeGUI extends javax.swing.JFrame {
     private javax.swing.JLabel SignUpEx;
     private javax.swing.JLabel SignUpLbl;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JTextArea jTextArea1;
+    private javax.swing.JPanel locationSearch;
     // End of variables declaration//GEN-END:variables
 }

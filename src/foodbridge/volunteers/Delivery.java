@@ -4,9 +4,10 @@
  */
 package foodbridge.volunteers;
 
-/**
- *
- * @author Uchejr
+/*
+ * Author: Uche Uche
+ * Purpose: Represents a delivery assignment
+ * including pickup and delivery locations.
  */
 public class Delivery {
     private String pickupLocation;

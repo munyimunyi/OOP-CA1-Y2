@@ -11,9 +11,10 @@ import java.io.FileInputStream;
 import java.io.ObjectInputStream;
 import java.util.ArrayList;
 
-/**
- *
- * @author Uchej
+/*
+ * Author: Uche Uche
+ * Purpose: Allows users to search delivery locations,
+ * cancel deliveries and load saved volunteer records.
  */
 public class LocationSearch extends javax.swing.JFrame {
 
@@ -175,7 +176,10 @@ public class LocationSearch extends javax.swing.JFrame {
     private void searchBarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBarActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_searchBarActionPerformed
-
+/*
+ * Searches pickup and delivery locations entered
+ * by the user and displays matching results.
+ */
     private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
         String search = searchBar.getText();
 
@@ -204,6 +208,10 @@ public class LocationSearch extends javax.swing.JFrame {
     }//GEN-LAST:event_cancelDeliveryBtnActionPerformed
 
     private void viewVolActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewVolActionPerformed
+/*
+* Loads saved volunteers from volunteers.dat using
+* ObjectInputStream and displays them.
+*/
         try
             {
                 File f = new File("volunteers.dat");

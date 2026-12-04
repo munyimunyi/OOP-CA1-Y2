@@ -12,9 +12,11 @@ import java.io.IOException;
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 
-/**
- *
- * @author Uchej
+/*
+ * Author: Uche Uche
+ * Purpose: Allows volunteers to register with the system.
+ * Creates Volunteer objects, stores them in an ArrayList,
+ * and saves them to a file using object serialization.
  */
 public class SignUp extends javax.swing.JFrame {
     
@@ -144,9 +146,13 @@ public class SignUp extends javax.swing.JFrame {
     private void nameTBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nameTBoxActionPerformed
        
     }//GEN-LAST:event_nameTBoxActionPerformed
-
+     /*
+       * Creates a Volunteer object using the user's details,
+       * adds it to the ArrayList and saves it to volunteers.dat.
+       */
     private void SignUPBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SignUPBtnActionPerformed
-      currentVolunteer = new Volunteer(
+
+        currentVolunteer = new Volunteer(
           nameTBox.getText(),
           emailTBox.getText(),
           addressTBox.getText()
@@ -154,6 +160,9 @@ public class SignUp extends javax.swing.JFrame {
       
       volunteers.add(currentVolunteer);
       
+      /*
+       * Saves the ArrayList of volunteers using ObjectOutputStream.
+       */
       File f;
         FileOutputStream fStream;
         ObjectOutputStream oStream;

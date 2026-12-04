@@ -9,9 +9,10 @@ import java.util.Random;
 
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author Uchej
+/*
+ * Author: Uche Uche
+ * Purpose: Generates and displays random delivery
+ * assignments for volunteers.
  */
 public class DeliveryDetails extends javax.swing.JFrame {
 
@@ -25,6 +26,10 @@ public class DeliveryDetails extends javax.swing.JFrame {
             initComponents();
         }
         
+        /*
+         * Creates a Delivery object using random collection
+         * and drop-off locations.
+         */
 	public DeliveryDetails(Volunteer currentVolunteer) {
 
             initComponents();

@@ -4,9 +4,10 @@
  */
 package foodbridge.volunteers;
 import java.io.Serializable;
-/**
- *
- * @author Uchej
+/*
+ * Author: Uche Uche
+ * Purpose: Represents a volunteer and stores
+ * volunteer details and completed deliveries.
  */
 public class Volunteer extends Person implements Serializable {
 
@@ -18,7 +19,10 @@ public class Volunteer extends Person implements Serializable {
         this.address = address;
         deliveriesCompleted = 0;
     }
-
+/*
+ * Increases the number of deliveries completed
+ * by the volunteer.
+ */
     public void completeDelivery() {
         deliveriesCompleted++;
     }
