@@ -4,9 +4,10 @@
  */
 package foodbridge.volunteers;
 import java.io.Serializable;
-/**
- *
- * @author Uchej
+/*
+ * Author: Uche Uche
+ * Purpose: Superclass that stores common
+ * information shared by volunteers.
  */
 public class Person implements Serializable {
     

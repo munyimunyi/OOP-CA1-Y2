@@ -4,9 +4,10 @@
  */
 package foodbridge.volunteers;
 
-/**
- *
- * @author Uchej
+/*
+ * Author: Uche Uche
+ * Purpose: Entry point for the volunteer
+ * management section of FoodBridge.
  */
 public class VolunteerApp{
     

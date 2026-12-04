@@ -9,12 +9,13 @@ import java.util.Random;
 
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author Uchej
+/*
+ * Author: Uche Uche
+ * Purpose: Tracks completed deliveries and awards
+ * volunteers after six completed deliveries.
  */
 public class DeliveryCount extends javax.swing.JFrame {
-
+        
 	private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DeliveryCount.class.getName());
             
         private Volunteer currentVolunteer;
@@ -141,7 +142,10 @@ public class DeliveryCount extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+/*
+ * Increments the volunteer's delivery count and
+ * checks eligibility for the Community Hero award.
+ */
     private void confirmBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmBtnActionPerformed
         currentVolunteer.completeDelivery();
         int count = currentVolunteer.getDeliveriesCompleted();
