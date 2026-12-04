@@ -15,11 +15,18 @@ public class ManageRequestForm extends javax.swing.JFrame {
     /**
      * Creates new form ManageRequestForm
      */
-    public ManageRequestForm() {
-        initComponents();
-        refreshTable();
-    }
-    
+
+public ManageRequestForm() {
+    initComponents();
+
+    // Match the cream background used throughout FoodBridge.
+    getContentPane().setBackground(
+        new java.awt.Color(255, 252, 216)
+    );
+
+    refreshTable();
+}
+
 private void refreshTable() {
 
     javax.swing.table.DefaultTableModel model =
@@ -66,7 +73,11 @@ private void refreshTable() {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jLabel1.setBackground(new java.awt.Color(222, 166, 58));
+        jLabel1.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Manage Food Requests");
+        jLabel1.setOpaque(true);
 
         lblSearchId.setText("Search by Request ID");
 
@@ -122,11 +133,9 @@ private void refreshTable() {
                             .addComponent(btnCreateNew, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(txtSearchId, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(194, 194, 194)
-                        .addComponent(jLabel1)))
-                .addContainerGap(240, Short.MAX_VALUE))
+                        .addComponent(txtSearchId, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(248, Short.MAX_VALUE))
+            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -150,7 +159,7 @@ private void refreshTable() {
                         .addComponent(btnCancelRequest)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnBackToMenu)))
-                .addContainerGap(65, Short.MAX_VALUE))
+                .addContainerGap(57, Short.MAX_VALUE))
         );
 
         pack();
@@ -209,15 +218,29 @@ if (status != null) {
 
     private void btnBackToMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackToMenuActionPerformed
 
-new FoodRequestMenu().setVisible(true);
-this.dispose();
+    // Open the Food Request menu.
+    FoodRequestMenu menu = new FoodRequestMenu();
+
+    // Preserve the current window position.
+    menu.setLocation(this.getLocation());
+
+    // Show the menu and close this window.
+    menu.setVisible(true);
+    this.dispose();
 
     }//GEN-LAST:event_btnBackToMenuActionPerformed
 
     private void btnCreateNewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateNewActionPerformed
 
-new CreateRequestForm().setVisible(true);
-this.dispose();
+    // Open the Create Food Request form.
+    CreateRequestForm form = new CreateRequestForm();
+
+    // Keep the new window at the same screen position.
+    form.setLocation(this.getLocation());
+
+    // Display the form and close this window.
+    form.setVisible(true);
+    this.dispose();
 
     }//GEN-LAST:event_btnCreateNewActionPerformed
 
