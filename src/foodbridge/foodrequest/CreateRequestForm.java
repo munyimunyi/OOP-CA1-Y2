@@ -4,8 +4,10 @@
  */
 package foodbridge.foodrequest;
 
-import foodbridge.fooddonations.FoodDonations;
-import foodbridge.fooddonations.storeDonations;
+
+import foodbridge.fooddonations.Donation;
+import foodbridge.fooddonations.DonationManager;
+
 
 
 /**
@@ -185,27 +187,29 @@ try {
         return;
     }
 
-            // Check whether the entered Donation ID exists.
-            boolean donationExists = false;
+    // DONATION ID VALIDATION:
+    // Get existing donations from the shared DonationManager.
+    // Check whether the entered Donation ID exists.
+    boolean donationExists = false;
 
-            // Go through the donations stored in the system.
-            for (FoodDonations donation : storeDonations.getAll()) {
+    for (Donation donation : DonationManager.getInstance().getAll()) {
 
-                // Compare each saved donation ID with the entered ID.
-                if (donation.getDonationID() == donationId) {
-                    donationExists = true;
-                    break;
-                }
-            }
+        if (donation.getDonationID() == donationId) {
+            donationExists = true;
+            break;
+        }
+    }
 
-            // Do not create a request if the donation ID is invalid.
-            if (!donationExists) {
-                javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Donation ID not found. Please enter a valid Donation ID."
-                );
-                return;
-            }
+    // Stop the request if the Donation ID does not exist.
+    if (!donationExists) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Donation ID not found. Please enter a valid Donation ID."
+        );
+        return;
+    }
+
+
 
     RequestManager manager = RequestSession.getManager();
     int requestId = manager.getNextRequestId();
